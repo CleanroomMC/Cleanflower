@@ -2,6 +2,7 @@
 package org.jetbrains.java.decompiler.modules.decompiler;
 
 import org.jetbrains.java.decompiler.main.DecompilerContext;
+import org.jetbrains.java.decompiler.main.extern.IFernflowerPreferences;
 import org.jetbrains.java.decompiler.modules.decompiler.flow.DirectEdge;
 import org.jetbrains.java.decompiler.modules.decompiler.flow.DirectEdgeType;
 import org.jetbrains.java.decompiler.modules.decompiler.flow.DirectNode;
@@ -458,7 +459,7 @@ public class MergeHelper {
       }
 
       // Check if the init var is contained in the cond var or the inc var, otherwise don't make the loop
-      if (hasinit && preData.getExprents().get(preData.getExprents().size() - 1) instanceof AssignmentExprent assign) {
+      if (hasinit && !DecompilerContext.getOption(IFernflowerPreferences.FERNFLOWER_LAYOUT) && preData.getExprents().get(preData.getExprents().size() - 1) instanceof AssignmentExprent assign) {
         if (assign.getLeft() instanceof VarExprent var && !stat.getConditionExprent().containsVar(var.getVarVersionPair()) && !lastExp.containsVar(var.getVarVersionPair())) {
           return;
         }
@@ -785,7 +786,20 @@ public class MergeHelper {
         }
 
         // Check that the array being accessed is the same as the one used for getting the length
-        if (!array.equalsVersions(funcRight.getLstOperands().get(0))) {
+        if (DecompilerContext.getOption(IFernflowerPreferences.FERNFLOWER_LAYOUT)) {
+          // Copies between regular variables are inlined, so the length is read from the variable the array was copied from
+          VarExprent assignPre = null;
+          for (Exprent e : preData.getExprents()) {
+            if (e instanceof AssignmentExprent a && a.getLeft() instanceof VarExprent left && a.getRight() instanceof VarExprent right
+                && left.getVarVersionPair().equals(array.getVarVersionPair())) {
+              assignPre = right;
+            }
+          }
+
+          if (assignPre != null && !assignPre.equalsVersions(funcRight.getLstOperands().get(0))) {
+            return false;
+          }
+        } else if (!array.equalsVersions(funcRight.getLstOperands().get(0))) {
           return false;
         }
 

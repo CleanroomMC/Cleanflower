@@ -99,7 +99,7 @@ public class ClassWriter implements StatementWriter {
           }
 
           // This is awful and really doesn't belong here, but this breaks simplify switches (for some reason...) so it needs to go after
-          if (DecompilerContext.getOption(IFernflowerPreferences.PRETTIFY_IFS)) {
+          if (DecompilerContext.getOption(IFernflowerPreferences.PRETTIFY_IFS) && !DecompilerContext.getOption(IFernflowerPreferences.FERNFLOWER_LAYOUT)) {
             if (IfHelper.prettifyIfs(method.root)) {
               rec.add("FinalPrettifyIfs", method.root);
             }

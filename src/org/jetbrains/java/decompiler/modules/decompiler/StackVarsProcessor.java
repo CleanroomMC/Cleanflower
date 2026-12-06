@@ -438,9 +438,9 @@ public class StackVarsProcessor {
 
     int useflags = right.getExprentUse();
 
-    // stack variables only
+    // stack variables only, FernFlower also inlines copies between regular variables
     if ((!left.isStack() && !options.inlineRegularVars) &&
-        (!(right instanceof VarExprent variable) || !variable.isCatchTempVar())) { // special case catch(... ex)
+        (!(right instanceof VarExprent variable) || (DecompilerContext.getOption(IFernflowerPreferences.FERNFLOWER_LAYOUT) ? variable.isStack() : !variable.isCatchTempVar()))) { // special case catch(... ex)
       setRet(ret, -1, changed);
       return;
     }

@@ -93,7 +93,9 @@ public class FinallyProcessor {
           } else {
             if (DecompilerContext.getOption(IFernflowerPreferences.FINALLY_DEINLINE) && this.verifyFinallyEx(graph, fin, inf)) {
               // Finally transformation was successful.
-              inlineReturnVar(graph, handler, inf);
+              if (!DecompilerContext.getOption(IFernflowerPreferences.FERNFLOWER_LAYOUT)) {
+                inlineReturnVar(graph, handler, inf);
+              }
 
               this.finallyBlocks.put(handler, null);
             } else {

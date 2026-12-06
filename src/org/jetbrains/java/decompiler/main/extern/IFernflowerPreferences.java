@@ -419,6 +419,11 @@ public interface IFernflowerPreferences {
   @Type(DecompilerOption.Type.STRING)
   String METHOD_TO_DECOMPILE = "method-to-decompile";
 
+  @Name("FernFlower Layout")
+  @Description("Keep FernFlower's variable and statement layout, so recompiled code keeps the local variable slots of code built from FernFlower output. Inlines copies between regular variables and turns off if prettifying, for loop init checks and return inlining in finally blocks.")
+  @Type(DecompilerOption.Type.BOOLEAN)
+  String FERNFLOWER_LAYOUT = "fernflower-layout";
+
   Map<String, Object> DEFAULTS = getDefaults();
 
   static Map<String, Object> getDefaults() {
@@ -497,6 +502,7 @@ public interface IFernflowerPreferences {
     defaults.put(VALIDATE_INNER_CLASSES_NAMES, "1");
     defaults.put(PRETTIFY_IFS, "1");
     defaults.put(METHOD_TO_DECOMPILE, "");
+    defaults.put(FERNFLOWER_LAYOUT, "0");
 
     return Collections.unmodifiableMap(defaults);
   }
