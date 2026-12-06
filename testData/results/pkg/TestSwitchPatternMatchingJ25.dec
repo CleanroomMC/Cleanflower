@@ -1,67 +1,109 @@
 package pkg;
 
+import java.lang.classfile.ClassBuilder;
+import java.lang.classfile.ClassElement;
+import java.lang.classfile.FieldModel;
+import java.lang.classfile.MethodModel;
+import java.lang.classfile.Superclass;
+import java.lang.classfile.attribute.RecordAttribute;
+import java.lang.constant.ConstantDescs;
 import java.util.function.Supplier;
 
 public class TestSwitchPatternMatchingJ25 {
    Object test4;
 
    public void test1(Object o) {
-      System.out.println(switch (o) {// 7
-         case Integer i -> Integer.toString(i);// 8
-         case null, default -> "null";// 9
+      System.out.println(switch (o) {// 14
+         case Integer i -> Integer.toString(i);// 15
+         case null, default -> "null";// 16
       });
-   }// 11
+   }// 18
 
    public String test2(Object o) {
-      return switch (o) {// 14
-         case Integer i -> Integer.toString(i);// 15
-         case String s -> s;// 16
-         default -> "null";// 17
+      return switch (o) {// 21
+         case Integer i -> Integer.toString(i);// 22
+         case String s -> s;// 23
+         default -> "null";// 24
       };
    }
 
    public String test3(Supplier<Object> o) {
-      return switch (o.get()) {// 22
-         case Integer i -> Integer.toString(i);// 23
-         case String s -> s;// 24
-         default -> "null";// 25
+      return switch (o.get()) {// 29
+         case Integer i -> Integer.toString(i);// 30
+         case String s -> s;// 31
+         default -> "null";// 32
       };
    }
 
    public String test4() {
-      return switch (this.test4) {// 31
-         case Integer i -> Integer.toString(i);// 32
-         case String s -> s;// 33
-         default -> null;// 34
+      return switch (this.test4) {// 38
+         case Integer i -> Integer.toString(i);// 39
+         case String s -> s;// 40
+         default -> null;// 41
       };
    }
 
    public void test4(Object o) {
-      switch (o) {// 39
-         case Integer i:// 40
-            System.out.println(Integer.toString(i));// 41
-            break;// 42
-         case String s:// 43
-            System.out.println(s);// 44
-            break;// 45
+      switch (o) {// 46
+         case Integer i:// 47
+            System.out.println(Integer.toString(i));// 48
+            break;// 49
+         case String s:// 50
+            System.out.println(s);// 51
+            break;// 52
          default:
       }
-   }// 48
+   }// 55
 
    public String test5(Object o) {
-      return switch (o) {// 52
-         case TestSwitchPatternMatchingJ25.Test5(TestSwitchPatternMatchingJ25.Test5(TestSwitchPatternMatchingJ25.Test5 t)) -> t.toString();// 53
-         default -> null;// 54
+      return switch (o) {// 59
+         case TestSwitchPatternMatchingJ25.Test5(TestSwitchPatternMatchingJ25.Test5(TestSwitchPatternMatchingJ25.Test5 t)) -> t.toString();// 60
+         default -> null;// 61
       };
    }
 
    public String test6(Object o) {
-      return switch (o) {// 61
-         case TestSwitchPatternMatchingJ25.Test6a(int i) -> Integer.toString(i);// 62
-         case TestSwitchPatternMatchingJ25.Test6b(int i) -> Integer.toString(i);// 63
-         default -> throw new RuntimeException();// 64
+      return switch (o) {// 68
+         case TestSwitchPatternMatchingJ25.Test6a(int i) -> Integer.toString(i);// 69
+         case TestSwitchPatternMatchingJ25.Test6b(int i) -> Integer.toString(i);// 70
+         default -> throw new RuntimeException();// 71
       };
    }
+
+   public String test7(Object o) {
+      return switch (o) {// 80
+         case Integer i -> Integer.toString(i);// 81
+         case pkg.TestSwitchPatternMatchingJ25.Test7.VALUE1 -> "1";// 82
+         case pkg.TestSwitchPatternMatchingJ25.Test7.VALUE2 -> "2";// 83
+         default -> "";// 84
+      };
+   }
+
+   public String test8(Object o, boolean b) {
+      return switch (o) {// 89
+         case Integer i when b -> Integer.toString(i);// 90
+         case pkg.TestSwitchPatternMatchingJ25.Test7.VALUE1 -> "1";// 91
+         case pkg.TestSwitchPatternMatchingJ25.Test7.VALUE2 -> "2";// 92
+         default -> "";// 93
+      };
+   }
+
+   public void test9(ClassBuilder builder, ClassElement element) {
+      switch (element) {// 98
+         case Superclass var7:
+            builder.withSuperclass(ConstantDescs.CD_Enum);// 100
+            break;
+         case MethodModel method:// 102
+            IO.println(builder + " " + method);
+            break;
+         case RecordAttribute var6:
+            break;
+         case FieldModel var8:
+            break;
+         default:
+            builder.with(element);// 103
+      }
+   }// 105
 
    record Test5(Object o) {
    }
@@ -71,60 +113,21 @@ public class TestSwitchPatternMatchingJ25 {
 
    record Test6b(int i) {
    }
+
+   enum Test7 {
+      VALUE1,
+      VALUE2;
+   }
 }
 
 class 'pkg/TestSwitchPatternMatchingJ25' {
    method 'test1 (Ljava/lang/Object;)V' {
-      0      8
-      1      8
-      2      8
-      3      8
-      e      8
-      f      8
-      10      8
-      11      8
-      12      8
-      13      8
-      14      8
-      15      8
-      16      8
-      17      8
-      18      8
-      19      8
-      1a      8
-      1b      8
-      1c      8
-      1d      8
-      1e      8
-      1f      8
-      20      8
-      21      8
-      22      8
-      23      8
-      24      8
-      25      8
-      26      8
-      27      8
-      2c      9
-      2d      9
-      2e      9
-      2f      9
-      30      9
-      31      9
-      32      9
-      33      9
-      34      9
-      35      9
-      39      10
-      3a      10
-      3b      8
-      3c      8
-      3d      8
-      3e      12
-   }
-
-   method 'test2 (Ljava/lang/Object;)Ljava/lang/String;' {
       0      15
+      1      15
+      2      15
+      3      15
+      e      15
+      f      15
       10      15
       11      15
       12      15
@@ -149,223 +152,234 @@ class 'pkg/TestSwitchPatternMatchingJ25' {
       25      15
       26      15
       27      15
-      28      15
-      29      15
-      2a      15
-      2b      15
+      2c      16
+      2d      16
+      2e      16
+      2f      16
       30      16
       31      16
       32      16
       33      16
       34      16
       35      16
-      36      16
-      37      16
-      38      16
-      39      16
-      41      17
-      42      17
-      43      17
-      44      17
-      48      18
-      49      18
-      4a      15
+      39      17
+      3a      17
+      3b      15
+      3c      15
+      3d      15
+      3e      19
+   }
+
+   method 'test2 (Ljava/lang/Object;)Ljava/lang/String;' {
+      0      22
+      10      22
+      11      22
+      12      22
+      13      22
+      14      22
+      15      22
+      16      22
+      17      22
+      18      22
+      19      22
+      1a      22
+      1b      22
+      1c      22
+      1d      22
+      1e      22
+      1f      22
+      20      22
+      21      22
+      22      22
+      23      22
+      24      22
+      25      22
+      26      22
+      27      22
+      28      22
+      29      22
+      2a      22
+      2b      22
+      30      23
+      31      23
+      32      23
+      33      23
+      34      23
+      35      23
+      36      23
+      37      23
+      38      23
+      39      23
+      41      24
+      42      24
+      43      24
+      44      24
+      48      25
+      49      25
+      4a      22
    }
 
    method 'test3 (Ljava/util/function/Supplier;)Ljava/lang/String;' {
-      0      23
-      1      23
-      2      23
-      3      23
-      4      23
-      5      23
-      15      23
-      16      23
-      17      23
-      18      23
-      19      23
-      1a      23
-      1b      23
-      1c      23
-      1d      23
-      1e      23
-      1f      23
-      20      23
-      21      23
-      22      23
-      23      23
-      24      23
-      25      23
-      26      23
-      27      23
-      28      23
-      29      23
-      2a      23
-      2b      23
-      2c      23
-      2d      23
-      2e      23
-      2f      23
-      34      24
-      35      24
-      36      24
-      37      24
-      38      24
-      39      24
-      3a      24
-      3b      24
-      3c      24
-      3d      24
-      45      25
-      46      25
-      47      25
-      48      25
-      4c      26
-      4d      26
-      4e      23
+      0      30
+      1      30
+      2      30
+      3      30
+      4      30
+      5      30
+      15      30
+      16      30
+      17      30
+      18      30
+      19      30
+      1a      30
+      1b      30
+      1c      30
+      1d      30
+      1e      30
+      1f      30
+      20      30
+      21      30
+      22      30
+      23      30
+      24      30
+      25      30
+      26      30
+      27      30
+      28      30
+      29      30
+      2a      30
+      2b      30
+      2c      30
+      2d      30
+      2e      30
+      2f      30
+      34      31
+      35      31
+      36      31
+      37      31
+      38      31
+      39      31
+      3a      31
+      3b      31
+      3c      31
+      3d      31
+      45      32
+      46      32
+      47      32
+      48      32
+      4c      33
+      4d      33
+      4e      30
    }
 
    method 'test4 ()Ljava/lang/String;' {
-      0      31
-      1      31
-      2      31
-      3      31
-      13      31
-      14      31
-      15      31
-      16      31
-      17      31
-      18      31
-      19      31
-      1a      31
-      1b      31
-      1c      31
-      1d      31
-      1e      31
-      1f      31
-      20      31
-      21      31
-      22      31
-      23      31
-      24      31
-      25      31
-      26      31
-      27      31
-      28      31
-      29      31
-      2a      31
-      2b      31
-      30      32
-      31      32
-      32      32
-      33      32
-      34      32
-      35      32
-      36      32
-      37      32
-      3f      33
-      40      33
-      41      33
-      42      33
-      46      34
-      47      31
+      0      38
+      1      38
+      2      38
+      3      38
+      13      38
+      14      38
+      15      38
+      16      38
+      17      38
+      18      38
+      19      38
+      1a      38
+      1b      38
+      1c      38
+      1d      38
+      1e      38
+      1f      38
+      20      38
+      21      38
+      22      38
+      23      38
+      24      38
+      25      38
+      26      38
+      27      38
+      28      38
+      29      38
+      2a      38
+      2b      38
+      30      39
+      31      39
+      32      39
+      33      39
+      34      39
+      35      39
+      36      39
+      37      39
+      3f      40
+      40      40
+      41      40
+      42      40
+      46      41
+      47      38
    }
 
    method 'test4 (Ljava/lang/Object;)V' {
-      0      39
-      10      39
-      11      39
-      12      39
-      13      39
-      14      39
-      15      39
-      16      39
-      17      39
-      18      39
-      19      39
-      1a      39
-      1b      39
-      1c      39
-      1d      39
-      1e      39
-      1f      39
-      20      39
-      21      39
-      22      39
-      23      39
-      24      39
-      25      39
-      26      39
-      27      39
-      28      39
-      29      39
-      2a      39
-      2b      39
-      30      40
-      31      40
-      32      41
-      33      41
-      34      41
-      35      41
-      36      41
-      37      41
-      38      41
-      39      41
-      3a      41
-      3b      41
-      3c      41
-      3d      41
-      3e      41
-      3f      41
-      40      42
-      47      43
-      48      43
-      49      44
-      4a      44
-      4b      44
-      4c      44
-      4d      44
-      4e      44
-      4f      44
-      50      44
-      51      45
-      54      48
+      0      46
+      10      46
+      11      46
+      12      46
+      13      46
+      14      46
+      15      46
+      16      46
+      17      46
+      18      46
+      19      46
+      1a      46
+      1b      46
+      1c      46
+      1d      46
+      1e      46
+      1f      46
+      20      46
+      21      46
+      22      46
+      23      46
+      24      46
+      25      46
+      26      46
+      27      46
+      28      46
+      29      46
+      2a      46
+      2b      46
+      30      47
+      31      47
+      32      48
+      33      48
+      34      48
+      35      48
+      36      48
+      37      48
+      38      48
+      39      48
+      3a      48
+      3b      48
+      3c      48
+      3d      48
+      3e      48
+      3f      48
+      40      49
+      47      50
+      48      50
+      49      51
+      4a      51
+      4b      51
+      4c      51
+      4d      51
+      4e      51
+      4f      51
+      50      51
+      51      52
+      54      55
    }
 
    method 'test5 (Ljava/lang/Object;)Ljava/lang/String;' {
-      0      51
-      10      51
-      11      51
-      12      51
-      13      51
-      14      51
-      15      51
-      16      51
-      17      51
-      18      51
-      19      51
-      1a      51
-      1b      51
-      1c      51
-      1d      51
-      1e      51
-      1f      51
-      20      51
-      21      51
-      22      51
-      23      51
-      54      52
-      55      52
-      5e      52
-      5f      52
-      60      52
-      61      52
-      62      52
-      66      53
-      6a      51
-   }
-
-   method 'test6 (Ljava/lang/Object;)Ljava/lang/String;' {
       0      58
       10      58
       11      58
@@ -387,62 +401,276 @@ class 'pkg/TestSwitchPatternMatchingJ25' {
       21      58
       22      58
       23      58
-      24      58
-      25      58
-      26      58
-      27      58
-      28      58
-      29      58
-      2a      58
-      2b      58
-      43      59
-      44      59
-      4d      59
-      4e      59
-      4f      59
-      50      59
-      51      59
-      6c      60
-      6d      60
-      76      60
-      77      60
-      78      60
-      79      60
-      7a      60
-      85      61
-      86      58
+      54      59
+      55      59
+      5e      59
+      5f      59
+      60      59
+      61      59
+      62      59
+      66      60
+      6a      58
+   }
+
+   method 'test6 (Ljava/lang/Object;)Ljava/lang/String;' {
+      0      65
+      10      65
+      11      65
+      12      65
+      13      65
+      14      65
+      15      65
+      16      65
+      17      65
+      18      65
+      19      65
+      1a      65
+      1b      65
+      1c      65
+      1d      65
+      1e      65
+      1f      65
+      20      65
+      21      65
+      22      65
+      23      65
+      24      65
+      25      65
+      26      65
+      27      65
+      28      65
+      29      65
+      2a      65
+      2b      65
+      43      66
+      44      66
+      4d      66
+      4e      66
+      4f      66
+      50      66
+      51      66
+      6c      67
+      6d      67
+      76      67
+      77      67
+      78      67
+      79      67
+      7a      67
+      85      68
+      86      65
+   }
+
+   method 'test7 (Ljava/lang/Object;)Ljava/lang/String;' {
+      0      73
+      10      73
+      11      73
+      12      73
+      13      73
+      14      73
+      15      73
+      16      73
+      17      73
+      18      73
+      19      73
+      1a      73
+      1b      73
+      1c      73
+      1d      73
+      1e      73
+      1f      73
+      20      73
+      21      73
+      22      73
+      23      73
+      24      73
+      25      73
+      26      73
+      27      73
+      28      73
+      29      73
+      2a      73
+      2b      73
+      30      74
+      31      74
+      32      74
+      33      74
+      34      74
+      35      74
+      36      74
+      37      74
+      38      74
+      39      74
+      3d      75
+      3e      75
+      42      76
+      43      76
+      47      77
+      48      77
+      49      73
+   }
+
+   method 'test8 (Ljava/lang/Object;Z)Ljava/lang/String;' {
+      0      82
+      12      82
+      13      82
+      14      82
+      15      82
+      16      82
+      17      82
+      18      82
+      19      82
+      1a      82
+      1b      82
+      1c      82
+      1d      82
+      1e      82
+      1f      82
+      20      82
+      21      82
+      22      82
+      23      82
+      24      82
+      25      82
+      26      82
+      27      82
+      28      82
+      29      82
+      2a      82
+      2b      82
+      30      83
+      31      83
+      32      83
+      3c      83
+      3d      83
+      3e      83
+      3f      83
+      40      83
+      41      83
+      42      83
+      43      83
+      47      84
+      48      84
+      4c      85
+      4d      85
+      51      86
+      52      86
+      56      82
+   }
+
+   method 'test9 (Ljava/lang/classfile/ClassBuilder;Ljava/lang/classfile/ClassElement;)V' {
+      0      91
+      12      91
+      13      91
+      14      91
+      15      91
+      16      91
+      17      91
+      18      91
+      19      91
+      1a      91
+      1b      91
+      1c      91
+      1d      91
+      1e      91
+      1f      91
+      20      91
+      21      91
+      22      91
+      23      91
+      24      91
+      25      91
+      26      91
+      27      91
+      28      91
+      29      91
+      2a      91
+      2b      91
+      2c      91
+      2d      91
+      2e      91
+      2f      91
+      33      93
+      34      93
+      35      93
+      36      93
+      37      93
+      38      93
+      39      93
+      3a      93
+      3b      93
+      3d      94
+      47      95
+      48      95
+      49      96
+      4d      96
+      4e      96
+      52      96
+      53      96
+      54      96
+      55      96
+      56      96
+      57      96
+      58      96
+      59      96
+      5a      97
+      5d      103
+      5e      103
+      5f      103
+      60      103
+      61      103
+      62      103
+      63      103
+      65      105
    }
 }
 
 Lines mapping:
-7 <-> 9
-8 <-> 10
-9 <-> 11
-11 <-> 13
 14 <-> 16
 15 <-> 17
 16 <-> 18
-17 <-> 19
+18 <-> 20
+21 <-> 23
 22 <-> 24
 23 <-> 25
 24 <-> 26
-25 <-> 27
-31 <-> 32
-32 <-> 33
-33 <-> 34
-34 <-> 35
+29 <-> 31
+30 <-> 32
+31 <-> 33
+32 <-> 34
+38 <-> 39
 39 <-> 40
 40 <-> 41
 41 <-> 42
-42 <-> 43
-43 <-> 44
-44 <-> 45
-45 <-> 46
+46 <-> 47
+47 <-> 48
 48 <-> 49
-52 <-> 52
-53 <-> 53
-54 <-> 54
-61 <-> 59
-62 <-> 60
-63 <-> 61
-64 <-> 62
+49 <-> 50
+50 <-> 51
+51 <-> 52
+52 <-> 53
+55 <-> 56
+59 <-> 59
+60 <-> 60
+61 <-> 61
+68 <-> 66
+69 <-> 67
+70 <-> 68
+71 <-> 69
+80 <-> 74
+81 <-> 75
+82 <-> 76
+83 <-> 77
+84 <-> 78
+89 <-> 83
+90 <-> 84
+91 <-> 85
+92 <-> 86
+93 <-> 87
+98 <-> 92
+100 <-> 94
+102 <-> 96
+103 <-> 104
+105 <-> 106
+Not mapped:
+99
+101
